@@ -5,12 +5,12 @@
 function getComputerChoice() {
     let computerChoice = Math.random();
     if (computerChoice <= 0.33) {
-        return "Rock";
+        return "rock";
     }
     else if (computerChoice > 0.33 && computerChoice <= 0.66) {
-        return "Paper";
+        return "paper";
     }
-    else {return "Scissors"}
+    else {return "scissors"}
 }
 
 //function above uses math.random() to have the computer
@@ -18,22 +18,24 @@ function getComputerChoice() {
 // to have the random number be converted to a specific string 
 // (to simulate an input choice from the computer) based on its value
 
-console.log(getComputerChoice);
+
+//the instructions on the Odin project assignment page asked us
+//to put a console.log() of the output, but I removed it (I had
+//it working, since it printed out the computer's cnoice
+//while you were answering the prompt)
 
 function getHumanChoice() {
     let humanChoice = prompt("Pick Rock, Paper, or Scissors");
     if (humanChoice === "rock" || humanChoice === "Rock") {
-        return "Rock";
+        return "rock";
     }
     else if (humanChoice === "paper" || humanChoice === "Paper") {
-        return "Paper";
+        return "paper";
     }
     else  {
-        return "Scissors";
+        return "scissors";
     }
 }
-
-console.log(getHumanChoice);
 
 //I did almost the same above, instead of math.random(), we can
 //just create a string from what the user inputs in the prompt
@@ -50,11 +52,10 @@ function playRound(humanChoice, computerChoice) {
 
     if (humanChoice === computerChoice) {
         console.log("Tie");
-        return;
     }
-    else if ((humanChoice === "Rock" && computerChoice === "Scissors") 
-        || (humanChoice === "Scissors" && computerChoice === "Paper")
-    || (humanChoice === "Paper" && computerChoice === "Rock")) {
+    else if ((humanChoice === "rock" && computerChoice === "scissors") 
+        || (humanChoice === "scissors" && computerChoice === "paper")
+    || (humanChoice === "paper" && computerChoice === "rock")) {
         humanScore++;
         console.log(`Humans win. Your ${humanChoice} beats the computer's ${computerChoice}`);
 }
